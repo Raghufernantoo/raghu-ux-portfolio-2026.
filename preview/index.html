@@ -6,7 +6,7 @@
     <meta name="description" content="Lead UX Designer portfolio for product design, UX strategy, and digital experiences." />
     <title>Raghu - UI/UX Designer</title>
     <script>document.documentElement.classList.add("motion-ready");</script>
-    <link rel="stylesheet" href="./custom.css?v=21" />
+    <link rel="stylesheet" href="./custom.css?v=51" />
   </head>
   <body>
     <div class="motion-loader" aria-hidden="true"><span>RAGHU</span></div>
@@ -19,8 +19,7 @@
       </a>
       <nav class="site-nav" aria-label="Main navigation">
         <a href="#work">Work</a>
-        <a href="#process">Process</a>
-        <a href="#experience">Experience</a>
+        <a href="#process">About</a>
         <a href="#contact">Contact</a>
       </nav>
       <a class="resume-button" href="./assets/Raghu-Resume.pdf" target="_blank" rel="noopener noreferrer">View Resume</a>
@@ -28,6 +27,7 @@
 
     <main id="top">
       <section class="hero-section">
+        <h1 class="hero-poster-name" aria-label="Raghu">RAGHU</h1>
         <div class="hero-grid" aria-hidden="true">
           <span></span><span class="is-orange"></span><span></span><span></span>
           <span></span><span></span><span></span><span class="is-orange"></span>
@@ -42,7 +42,7 @@
           <div class="portrait-shell">
             <div class="portrait-glow" aria-hidden="true"></div>
             <div class="portrait-frame motion-portrait">
-              <img src="./assets/New-profile-photo.png" alt="Raghu, UI/UX Designer" class="portrait-photo" />
+              <img src="./assets/hero-raghu-cutout.png" alt="Raghu, UI/UX Designer" class="portrait-photo" />
               <div class="portrait-leak" aria-hidden="true"></div>
             </div>
           </div>
@@ -54,19 +54,16 @@
             </div>
 
             <div class="hero-title-wrap">
-              <h1 class="hero-name">
-                <span class="hero-im">I'm</span>
-                <span class="hero-raghu">Raghu</span>
-              </h1>
-              <div class="hero-role-mask"><span>Lead UI/UX Designer</span></div>
-              <p class="hero-subtitle">Designing clarity for products that scale.</p>
-              <div class="hero-meta">
-                <span>14+ Years of Design Practice</span>
-                <span>Bangalore / Remote</span>
-              </div>
+              <h2 class="hero-statement">From complex<br />ideas to<br />clear<br />experiences</h2>
+            </div>
+            <p class="hero-subtitle">Designing clarity for products that scale.</p>
+            <div class="hero-meta">
+              <span>14+ Years of Design Practice</span>
+              <span>Bangalore / Remote</span>
             </div>
           </div>
         </div>
+        <a class="hero-scroll-link" href="#work" aria-label="Scroll to selected work"><span>Scroll</span><i></i></a>
 
       </section>
 
@@ -102,10 +99,13 @@
             <small>Scroll to explore</small>
           </div>
           <div class="project-gallery-stage">
-            <article class="gallery-card" data-project="0">
-              <div class="gallery-card-visual project-visual-one"><span class="gallery-number">01</span><span class="gallery-tag">NEW</span></div>
-              <div class="gallery-card-copy"><div><span>Product Design</span><h3>Cloud Lab</h3></div><p>Product landing page and conversion-focused digital experience.</p></div>
-            </article>
+            <a class="gallery-card" data-project="0" href="./linkedin-roundtable.html" aria-label="Open LinkedIn Roundtable project">
+              <div class="gallery-card-visual project-visual-one">
+                <img src="./assets/projects/linkedin/thumb.png" alt="AIM and LinkedIn Roundtable branding thumbnail" />
+                <span class="gallery-number">01</span><span class="gallery-tag">NEW</span>
+              </div>
+              <div class="gallery-card-copy"><div><span>AIM presents</span><h3>LinkedIn GCC CXO Exchange - Roundtable</h3></div><p>Roundtable campaign experience and visual system for AIM.</p></div>
+            </a>
             <article class="gallery-card" data-project="1">
               <div class="gallery-card-visual project-visual-two"><span class="gallery-number">02</span></div>
               <div class="gallery-card-copy"><div><span>AI Platform</span><h3>Datalyze</h3></div><p>AI data platform landing page with clear product storytelling.</p></div>
@@ -134,6 +134,21 @@
               <div class="gallery-card-visual project-visual-eight"><span class="gallery-number">08</span><span class="gallery-tag">NEW</span></div>
               <div class="gallery-card-copy"><div><span>Digital Commerce</span><h3>Studio Commerce</h3></div><p>An editorial shopping journey balancing discovery and conversion.</p></div>
             </article>
+          </div>
+          <div class="project-gallery-controls" aria-label="Project gallery navigation">
+            <button type="button" class="gallery-nav-button" data-gallery-nav="prev" aria-label="Previous project">Prev</button>
+            <div class="gallery-count" aria-live="polite"><span class="gallery-current">01</span><i></i><span>08</span></div>
+            <div class="gallery-dots" aria-label="Project list">
+              <button type="button" class="is-active" data-gallery-index="0" aria-label="Show project 1"></button>
+              <button type="button" data-gallery-index="1" aria-label="Show project 2"></button>
+              <button type="button" data-gallery-index="2" aria-label="Show project 3"></button>
+              <button type="button" data-gallery-index="3" aria-label="Show project 4"></button>
+              <button type="button" data-gallery-index="4" aria-label="Show project 5"></button>
+              <button type="button" data-gallery-index="5" aria-label="Show project 6"></button>
+              <button type="button" data-gallery-index="6" aria-label="Show project 7"></button>
+              <button type="button" data-gallery-index="7" aria-label="Show project 8"></button>
+            </div>
+            <button type="button" class="gallery-nav-button" data-gallery-nav="next" aria-label="Next project">Next</button>
           </div>
         </div>
       </section>
@@ -221,7 +236,7 @@
             <div class="journey-role">
               <h3>UI<br />designer</h3>
               <p>Aug 2019 to Jan 2020</p>
-              <strong>LINGO ADVANTEC</strong>
+              <strong>IUNGO ADVANTEC</strong>
             </div>
             <div class="journey-description">
               <p>Designed web interfaces, editorial graphics, campaign banners, and clear visual systems for digital products and content-led experiences.</p>
@@ -293,6 +308,6 @@
         </div>
       </footer>
     </main>
-    <script src="./motion.js?v=17"></script>
+    <script src="./motion.js?v=26"></script>
   </body>
 </html>

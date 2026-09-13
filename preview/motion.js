@@ -13,6 +13,9 @@ const gallery = document.querySelector(".project-gallery");
 const gallerySticky = document.querySelector(".project-gallery-sticky");
 const galleryStage = document.querySelector(".project-gallery-stage");
 const galleryCards = [...document.querySelectorAll(".gallery-card")];
+const galleryCurrent = document.querySelector(".gallery-current");
+const galleryDots = [...document.querySelectorAll("[data-gallery-index]")];
+const galleryNavButtons = [...document.querySelectorAll("[data-gallery-nav]")];
 
 window.addEventListener("load", () => {
   loader?.classList.add("is-hidden");
@@ -74,27 +77,28 @@ if (reduceMotion) {
   let targetPortraitY = 0;
   let galleryTargetProgress = 0;
   let galleryCurrentProgress = 0;
-  let galleryMaxTravel = 0;
-  const galleryScrollRatio = 0.58;
 
   const clamp = (value, min = 0, max = 1) => Math.max(min, Math.min(max, value));
 
   const measureGallery = () => {
     if (!gallery || !gallerySticky || !galleryStage || !galleryCards.length || window.innerWidth <= 760) {
       gallery?.style.removeProperty("height");
-      galleryMaxTravel = 0;
       return;
     }
 
-    const lastCard = galleryCards[galleryCards.length - 1];
-    const endInset = Math.max(32, window.innerWidth * 0.06);
-    galleryMaxTravel = Math.max(
-      0,
-      lastCard.offsetLeft + lastCard.offsetWidth - (window.innerWidth - endInset)
-    );
-
-    const scrollDistance = Math.ceil(galleryMaxTravel * galleryScrollRatio);
+    const scrollDistance = Math.round(window.innerHeight * Math.max(2.6, galleryCards.length * 0.54));
     gallery.style.height = `${gallerySticky.offsetHeight + scrollDistance}px`;
+  };
+
+  const scrollToGalleryIndex = (index) => {
+    if (!gallery || !gallerySticky || window.innerWidth <= 760 || galleryCards.length <= 1) return;
+
+    const stickyTop = Number.parseFloat(getComputedStyle(gallerySticky).top) || 0;
+    const stickyHeight = gallerySticky.offsetHeight || window.innerHeight;
+    const distance = Math.max(gallery.offsetHeight - stickyHeight, 1);
+    const progress = clamp(index / (galleryCards.length - 1));
+    const targetTop = gallery.offsetTop - stickyTop + progress * distance;
+    window.scrollTo({ top: targetTop, behavior: "smooth" });
   };
 
   window.addEventListener("pointermove", (event) => {
@@ -121,6 +125,21 @@ if (reduceMotion) {
   document.querySelectorAll("a, button, .gallery-card, .process-card").forEach((element) => {
     element.addEventListener("pointerenter", () => cursor?.classList.add("is-active"));
     element.addEventListener("pointerleave", () => cursor?.classList.remove("is-active"));
+  });
+
+  galleryDots.forEach((dot) => {
+    dot.addEventListener("click", () => {
+      const index = Number.parseInt(dot.dataset.galleryIndex || "0", 10);
+      scrollToGalleryIndex(index);
+    });
+  });
+
+  galleryNavButtons.forEach((button) => {
+    button.addEventListener("click", () => {
+      const currentIndex = Math.min(galleryCards.length - 1, Math.max(0, Math.round(galleryTargetProgress * (galleryCards.length - 1))));
+      const direction = button.dataset.galleryNav === "next" ? 1 : -1;
+      scrollToGalleryIndex(Math.min(galleryCards.length - 1, Math.max(0, currentIndex + direction)));
+    });
   });
 
   const updateScrollStory = () => {
@@ -171,20 +190,34 @@ if (reduceMotion) {
     }
 
     if (gallery && galleryStage && galleryCards.length && window.innerWidth > 760) {
-      galleryStage.style.setProperty("--gallery-track-x", `${-galleryCurrentProgress * galleryMaxTravel}px`);
-
-      const activeIndex = Math.min(
-        galleryCards.length - 1,
-        Math.max(0, Math.round(galleryCurrentProgress * (galleryCards.length - 1)))
-      );
+      const cardProgress = galleryCurrentProgress * (galleryCards.length - 1);
+      const activeIndex = Math.min(galleryCards.length - 1, Math.max(0, Math.round(cardProgress)));
 
       galleryCards.forEach((card, index) => {
-        const distance = Math.abs(index - activeIndex);
-        card.style.setProperty("--gallery-scale", distance === 0 ? "1.025" : "0.96");
-        card.style.setProperty("--gallery-rz", `${(index % 2 === 0 ? -1 : 1) * Math.min(distance + 1, 2) * 1.2}deg`);
-        card.style.opacity = distance > 2 ? "0.5" : "1";
+        const offset = index - cardProgress;
+        const absOffset = Math.abs(offset);
+        const isPast = offset < 0;
+        const stackDepth = Math.max(0, offset);
+        const pastProgress = Math.min(absOffset, 1.25);
+        const x = isPast ? Math.sin(index * 1.7) * 18 : 0;
+        const y = isPast ? -pastProgress * window.innerHeight * 0.72 : Math.min(stackDepth, 7) * 34;
+        const scale = isPast ? 1 + pastProgress * 0.06 : Math.max(0.8, 1 - stackDepth * 0.018);
+        const rotate = isPast ? Math.sin(index + 1) * pastProgress * 2 : Math.sin(index) * Math.min(stackDepth, 5) * 0.42;
+        const opacity = isPast ? Math.max(0, 1 - Math.max(0, absOffset - 0.2) * 1.18) : Math.max(0.24, 1 - Math.max(0, stackDepth - 6) * 0.18);
+        const zIndex = isPast ? Math.round(140 - pastProgress * 60) : Math.round(120 - stackDepth * 6);
+
+        card.style.setProperty("--gallery-x", `${x}px`);
+        card.style.setProperty("--gallery-y", `${y}px`);
+        card.style.setProperty("--gallery-scale", scale.toFixed(3));
+        card.style.setProperty("--gallery-rz", `${rotate.toFixed(2)}deg`);
+        card.style.setProperty("--gallery-blur", `${Math.min(Math.max(0, absOffset - 0.1) * 0.55, 2.2).toFixed(2)}px`);
+        card.style.setProperty("--gallery-z", String(zIndex));
+        card.style.opacity = String(opacity);
         card.classList.toggle("is-active", index === activeIndex);
       });
+
+      if (galleryCurrent) galleryCurrent.textContent = String(activeIndex + 1).padStart(2, "0");
+      galleryDots.forEach((dot, index) => dot.classList.toggle("is-active", index === activeIndex));
     }
 
     requestAnimationFrame(animate);
